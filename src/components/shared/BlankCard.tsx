@@ -5,7 +5,7 @@ type Props = {
   children: React.ReactNode;
 };
 
-const BlankCard = ({ children, className }: Props) => {
+export const BlankCard = ({ children, className }: Props) => {
   return (
     <Card
       sx={{ p: 0, position: "relative" }}
@@ -17,5 +17,3 @@ const BlankCard = ({ children, className }: Props) => {
     </Card>
   );
 };
-
-export default BlankCard;

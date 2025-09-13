@@ -8,7 +8,7 @@ import {
     TableRow,
     Chip
 } from '@mui/material';
-import DashboardCard from '@/app/(DashboardLayout)//components/shared/DashboardCard';
+import {DashboardCard} from '@/components';
 
 const products = [
     {
@@ -50,7 +50,7 @@ const products = [
 ];
 
 
-const ProductPerformance = () => {
+export const ProductPerformance = () => {
     return (
 
         <DashboardCard title="Product Performance">
@@ -153,5 +153,3 @@ const ProductPerformance = () => {
         </DashboardCard>
     );
 };
-
-export default ProductPerformance;

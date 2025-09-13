@@ -13,7 +13,7 @@ type Props = {
   middlecontent?: string | React.ReactNode;
 };
 
-const DashboardCard = ({
+export const DashboardCard = ({
   title,
   subtitle,
   children,
@@ -67,5 +67,3 @@ const DashboardCard = ({
     </Card>
   );
 };
-
-export default DashboardCard;

@@ -1,12 +1,12 @@
 import React from 'react';
 import { Select, MenuItem } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import DashboardCard from '@/app/(DashboardLayout)/components/shared/DashboardCard';
+import {DashboardCard} from '@/components';
 import dynamic from "next/dynamic";
 const Chart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
 
-const SalesOverview = () => {
+export const SalesOverview = () => {
 
     // select
     const [month, setMonth] = React.useState('1');
@@ -113,5 +113,3 @@ const SalesOverview = () => {
         </DashboardCard>
     );
 };
-
-export default SalesOverview;

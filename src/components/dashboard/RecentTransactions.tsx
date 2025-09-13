@@ -1,5 +1,5 @@
 
-import DashboardCard from '@/app/(DashboardLayout)/components/shared/DashboardCard';
+import {DashboardCard} from '@/components';
 import {
   Timeline,
   TimelineItem,
@@ -12,7 +12,7 @@ import {
 } from '@mui/lab';
 import { Link, Typography } from '@mui/material';
 
-const RecentTransactions = () => {
+export const RecentTransactions = () => {
   return (
     <DashboardCard title="Recent Transactions">
       <>
@@ -98,5 +98,3 @@ const RecentTransactions = () => {
     </DashboardCard>
   );
 };
-
-export default RecentTransactions;

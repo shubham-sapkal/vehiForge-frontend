@@ -15,7 +15,7 @@ import {
 // import img4 from "public/images/products/s11.jpg";
 import { Stack } from "@mui/system";
 import { IconBasket } from "@tabler/icons-react";
-import BlankCard from "@/app/(DashboardLayout)/components/shared/BlankCard";
+import {BlankCard} from "@/components";
 import Image from "next/image";
 
 const ecoCard = [
@@ -53,7 +53,7 @@ const ecoCard = [
   },
 ];
 
-const Blog = () => {
+export const Blog = () => {
   return (
     <Grid container spacing={3}>
       {ecoCard.map((product, index) => (
@@ -116,5 +116,3 @@ const Blog = () => {
     </Grid>
   );
 };
-
-export default Blog;

@@ -8,7 +8,7 @@ type Props = {
   title?: string;
 };
 
-const PageContainer = ({ title, description, children }: Props) => (
+export const PageContainer = ({ title, description, children }: Props) => (
 
   <div>
 
@@ -19,5 +19,3 @@ const PageContainer = ({ title, description, children }: Props) => (
   </div>
 
 );
-
-export default PageContainer;
