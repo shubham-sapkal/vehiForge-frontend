@@ -8,8 +8,32 @@ import RecentTransactions from '@/app/(DashboardLayout)/components/dashboard/Rec
 import ProductPerformance from '@/app/(DashboardLayout)/components/dashboard/ProductPerformance';
 import Blog from '@/app/(DashboardLayout)/components/dashboard/Blog';
 import MonthlyEarnings from '@/app/(DashboardLayout)/components/dashboard/MonthlyEarnings';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/redux';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 
 const Dashboard = () => {
+
+  const {
+    isAuthenticated
+  } = useSelector( (state: RootState) => state.auth)
+
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      router.push('/authentication/login');
+    }
+  }, [isAuthenticated, router]);
+
+  if (!isAuthenticated) {
+    // Show nothing or loader until redirect happens
+    return <div>loading</div>;
+  }
+
+
+
   return (
     <PageContainer title="Dashboard" description="this is Dashboard">
       <Box>

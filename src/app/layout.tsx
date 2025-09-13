@@ -3,6 +3,7 @@ import { baselightTheme } from "@/utils/theme/DefaultColors";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import './global.css'
+import { Providers } from "@/app/providers";
 
 
 export default function RootLayout({
@@ -14,9 +15,11 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <ThemeProvider theme={baselightTheme}>
+          <Providers>
           {/* CssBaseline kickstart an elegant, consistent, and simple baseline to build upon. */}
           <CssBaseline />
           {children}
+          </Providers>
         </ThemeProvider>
       </body>
     </html>

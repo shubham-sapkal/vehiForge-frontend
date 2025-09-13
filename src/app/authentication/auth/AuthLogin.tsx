@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   Box,
   Typography,
@@ -16,9 +16,19 @@ interface loginType {
   title?: string;
   subtitle?: React.ReactNode;
   subtext?: React.ReactNode;
+  onLogin?: (userLoginData: {username: string, password: string}) => void
 }
 
-const AuthLogin = ({ title, subtitle, subtext }: loginType) => (
+const AuthLogin = ({ title, subtitle, subtext, onLogin = () => {} }: loginType) =>{
+
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('')
+
+  const onLoginClicked = () => {
+    onLogin({username, password})
+  }
+
+  return (
   <>
     {title ? (
       <Typography fontWeight="700" variant="h2" mb={1}>
@@ -39,7 +49,7 @@ const AuthLogin = ({ title, subtitle, subtext }: loginType) => (
         >
           Username
         </Typography>
-        <CustomTextField variant="outlined" fullWidth />
+        <CustomTextField value={username} onChange={ (e) => setUsername(e.target.value) }  variant="outlined" fullWidth />
       </Box>
       <Box mt="25px">
         <Typography
@@ -51,7 +61,7 @@ const AuthLogin = ({ title, subtitle, subtext }: loginType) => (
         >
           Password
         </Typography>
-        <CustomTextField type="password" variant="outlined" fullWidth />
+        <CustomTextField value={password} onChange={e => setPassword(e.target.value)} type="password" variant="outlined" fullWidth />
       </Box>
       <Stack
         justifyContent="space-between"
@@ -84,9 +94,8 @@ const AuthLogin = ({ title, subtitle, subtext }: loginType) => (
         variant="contained"
         size="large"
         fullWidth
-        component={Link}
-        href="/"
         type="submit"
+        onClick={() => onLoginClicked() }
       >
         Sign In
       </Button>
@@ -94,5 +103,7 @@ const AuthLogin = ({ title, subtitle, subtext }: loginType) => (
     {subtitle}
   </>
 );
+
+}
 
 export default AuthLogin;

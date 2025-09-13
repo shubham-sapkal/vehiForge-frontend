@@ -5,8 +5,41 @@ import { Grid, Box, Card, Stack, Typography } from "@mui/material";
 import PageContainer from "@/app/(DashboardLayout)/components/container/PageContainer";
 import Logo from "@/app/(DashboardLayout)/layout/shared/logo/Logo";
 import AuthLogin from "../auth/AuthLogin";
+import { useDispatch } from "react-redux";
+import { loadUserInfo, logoutUser } from "@/redux/reducers";
+import { useRouter } from "next/navigation";
+import { useUserServiceApi } from "@/hooks";
 
 const Login2 = () => {
+
+  const dispatch = useDispatch();
+  const router = useRouter();
+
+  const { callApi: loginUser } = useUserServiceApi('/login', {
+    method: 'POST',
+    onSuccess: (response) => {
+      if(response.status == 200 && response.result ) {
+
+        // Set the Auth Token and other user details
+        dispatch(loadUserInfo());
+        router.push("/")
+
+      }
+    },
+    onFailure: (response) => {
+
+    }
+  })
+
+  const handleLogin = (userLoginData: { username: string, password: string }) => {
+    loginUser(userLoginData)
+  }
+
+  const handleLogout = () => {
+    dispatch(logoutUser());
+  }
+
+
   return (
     <PageContainer title="Login" description="this is Login page">
       <Box
@@ -55,7 +88,7 @@ const Login2 = () => {
                     color="textSecondary"
                     mb={1}
                   >
-                    Your Social Campaigns
+                    Your Manufacturing Partner
                   </Typography>
                 }
                 subtitle={
@@ -85,6 +118,7 @@ const Login2 = () => {
                     </Typography>
                   </Stack>
                 }
+                onLogin={handleLogin}
               />
             </Card>
           </Grid>
