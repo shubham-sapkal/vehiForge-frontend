@@ -40,7 +40,7 @@ export const useUserServiceApi = (url: string, options: UseAPIOptions, byPassInt
   };
 
   const fetchData = async (additionalParams?: any) => {
-    const reduxAuthToken = store.getState().authReducer?.authToken;
+    // const reduxAuthToken = store.getState().authReducer?.authToken;
 
     setIsLoading(true);
     // Cancel any previous request
@@ -56,11 +56,11 @@ export const useUserServiceApi = (url: string, options: UseAPIOptions, byPassInt
       ...additionalParams, // Merge any additional data
     };
     try {
-      const response: AxiosResponse<T> = await axiosInstance(url, {
+      const response: AxiosResponse = await axiosInstance(url, {
         ...options,
-        headers: {
-          Authorization: `Bearer ${reduxAuthToken}`,
-        },
+        // headers: {
+        //   Authorization: `Bearer ${reduxAuthToken}`,
+        // },
         data: requestBody,
         cancelToken: cancelTokenRef.current.token, // Attaching the CancelToken
       });

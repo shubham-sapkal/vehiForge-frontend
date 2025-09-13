@@ -49,7 +49,7 @@ const AuthLogin = ({ title, subtitle, subtext, onLogin = () => {} }: loginType) 
         >
           Username
         </Typography>
-        <CustomTextField value={username} onChange={ (e) => setUsername(e.target.value) }  variant="outlined" fullWidth />
+        <CustomTextField value={username} onChange={ (e: React.ChangeEvent<HTMLInputElement>) => setUsername(e.target.value) }  variant="outlined" fullWidth />
       </Box>
       <Box mt="25px">
         <Typography
@@ -61,7 +61,7 @@ const AuthLogin = ({ title, subtitle, subtext, onLogin = () => {} }: loginType) 
         >
           Password
         </Typography>
-        <CustomTextField value={password} onChange={e => setPassword(e.target.value)} type="password" variant="outlined" fullWidth />
+        <CustomTextField value={password} onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)} type="password" variant="outlined" fullWidth />
       </Box>
       <Stack
         justifyContent="space-between"

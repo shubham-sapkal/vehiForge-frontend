@@ -75,12 +75,12 @@ const SidebarItems = () => {
     < >
       <MUI_Sidebar width={"100%"} showProfile={false} themeColor={"#5D87FF"} themeSecondaryColor={'#49beff'} >
 
-        <Logo img='/images/logos/dark-logo.svg' component={Link} to="/" >Modernize</Logo>
+        <Logo img='/images/logos/dark-logo.svg' component={Link} to="/" >VehiForge</Logo>
 
         {renderMenuItems(Menuitems, pathDirect)}
-        <Box px={2}>
+        {/* <Box px={2}>
           <Upgrade />
-        </Box>
+        </Box> */}
       </MUI_Sidebar>
 
     </>

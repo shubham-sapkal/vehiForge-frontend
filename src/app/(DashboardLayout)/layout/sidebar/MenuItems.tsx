@@ -9,15 +9,26 @@ import { uniqueId } from "lodash";
 
 const Menuitems = [
   {
-    navlabel: true,
-    subheader: "HOME",
-  },
-
-  {
     id: uniqueId(),
     title: "Dashboard",
     icon: IconLayoutDashboard,
     href: "/",
+  },
+  {
+    navlabel: true,
+    subheader: "Booking",
+  },
+  {
+    id: uniqueId(),
+    title: "Book Vehicle",
+    icon: IconTypography,
+    href: "",
+  },
+  {
+    id: uniqueId(),
+    title: "Booking List",
+    icon: IconTypography,
+    href: "",
   },
   {
     navlabel: true,
@@ -37,7 +48,23 @@ const Menuitems = [
   },
   {
     navlabel: true,
-    subheader: " EXTRA",
+    subheader: "ADMIN",
+  },
+  {
+    id: uniqueId(),
+    title: "Services Status",
+    icon: IconAperture,
+    href: "",
+  },
+  {
+    id: uniqueId(),
+    title: "Users List",
+    icon: IconAperture,
+    href: "/admin/user-list",
+  },
+  {
+    navlabel: true,
+    subheader: "EXTRA",
   },
   {
     id: uniqueId(),
