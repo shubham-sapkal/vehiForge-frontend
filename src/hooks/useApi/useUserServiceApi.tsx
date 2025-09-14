@@ -5,6 +5,7 @@ import axios, { AxiosRequestConfig, AxiosResponse, CancelTokenSource } from 'axi
 import { store } from '@/redux';
 
 interface UseAPIOptions extends AxiosRequestConfig {
+  authenticated?: boolean; // If true, include auth token in headers
   onSuccess?: (data: any, status?: number) => void;
   onFailure?: (error: unknown) => void;
 }
@@ -23,7 +24,6 @@ export const useUserServiceApi = (url: string, options: UseAPIOptions, byPassInt
 
   axiosInstance.interceptors.request.use(
     request => {
-      // request.headers['Authorization'] = `Bearer ${authToken}`;
       return request;
     },
     error => {
@@ -40,7 +40,7 @@ export const useUserServiceApi = (url: string, options: UseAPIOptions, byPassInt
   };
 
   const fetchData = async (additionalParams?: any) => {
-    // const reduxAuthToken = store.getState().authReducer?.authToken;
+    const reduxAuthToken = store.getState().auth?.authToken;
 
     setIsLoading(true);
     // Cancel any previous request
@@ -58,9 +58,9 @@ export const useUserServiceApi = (url: string, options: UseAPIOptions, byPassInt
     try {
       const response: AxiosResponse = await axiosInstance(url, {
         ...options,
-        // headers: {
-        //   Authorization: `Bearer ${reduxAuthToken}`,
-        // },
+        headers: options?.authenticated ? {
+         Authorization: `Bearer ${reduxAuthToken}`
+        } : {},
         data: requestBody,
         cancelToken: cancelTokenRef.current.token, // Attaching the CancelToken
       });

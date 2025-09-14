@@ -5,6 +5,8 @@ import Link from 'next/link';
 // components
 import Profile from './Profile';
 import { IconBellRinging, IconMenu } from '@tabler/icons-react';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/redux';
 
 interface ItemType {
   toggleMobileSidebar:  (event: React.MouseEvent<HTMLElement>) => void;
@@ -14,6 +16,11 @@ const Header = ({toggleMobileSidebar}: ItemType) => {
 
   // const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
   // const lgDown = useMediaQuery((theme) => theme.breakpoints.down('lg'));
+
+  const {
+    isAuthenticated,
+    userInfo
+  } = useSelector((state: RootState) => state.auth);
 
 
   const AppBarStyled = styled(AppBar)(({ theme }) => ({
@@ -58,8 +65,9 @@ const Header = ({toggleMobileSidebar}: ItemType) => {
           <Badge variant="dot" color="primary">
             <IconBellRinging size="21" stroke="1.5" />
           </Badge>
-
         </IconButton>
+        { isAuthenticated && <div>Welcome, {userInfo?.firstName} {userInfo?.lastName}</div> } 
+
         <Box flexGrow={1} />
         <Stack spacing={1} direction="row" alignItems="center">
           <Profile />

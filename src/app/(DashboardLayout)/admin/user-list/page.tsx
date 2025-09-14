@@ -1,15 +1,34 @@
 'use client';
-import { Typography } from '@mui/material';
 import {PageContainer} from '@/components/container';
-import {DashboardCard, DemoTable} from '@/components';
+import {DashboardCard, VirtualizedTable } from '@/components';
+import {  userMgmtTableHeaders } from './const';
+import { useEffect, useState } from 'react';
+import { useUserServiceApi } from '@/hooks';
 
 
 export default function UserList () {
+
+  const [ userList, setUserList ] = useState([]);
+
+  const { callApi: getUsersList } = useUserServiceApi('/all', {
+    method: 'GET',
+    authenticated: true,
+    onSuccess: (response) => {
+      if(response.status == 200 && response.result ) {
+        setUserList(response.result)
+      }
+    }
+  })
+
+  useEffect( () => {
+    getUsersList();
+  }, [] )
+
+
   return (
     <PageContainer title="User Management" description="User management page">
       <DashboardCard title="User Management">
-        <Typography>Manage User on-boarded</Typography>
-        <DemoTable />
+        <VirtualizedTable headers={userMgmtTableHeaders} data={userList} />
       </DashboardCard>
     </PageContainer>
   );

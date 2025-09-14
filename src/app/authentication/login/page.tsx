@@ -21,7 +21,17 @@ const Login2 = () => {
       if(response.status == 200 && response.result ) {
 
         // Set the Auth Token and other user details
-        dispatch(loadUserInfo());
+
+        dispatch(loadUserInfo({
+          userInfo: {
+            username: response.result.username,
+            email: response.result.email,
+            firstName: response.result.firstName,
+            lastName: response.result.lastName,
+            role: response.result.roles
+          },
+          authToken:response.result.authToken
+        }));
         router.push("/")
 
       }

@@ -12,10 +12,15 @@ import { useEffect } from 'react';
 const Dashboard = () => {
 
   const {
-    isAuthenticated
+    isAuthenticated,
+    userInfo,
+    authToken
   } = useSelector( (state: RootState) => state.auth)
 
   const router = useRouter();
+
+  console.log("userInfo", userInfo, authToken);
+
 
   useEffect(() => {
     if (!isAuthenticated) {
