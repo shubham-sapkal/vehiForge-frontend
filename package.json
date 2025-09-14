@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 5172",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -34,7 +34,11 @@
     "typescript": "5.7.3"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.13",
     "@types/lodash": "4.14.196",
-    "@types/react-syntax-highlighter": "^15.5.13"
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.13"
   }
 }
